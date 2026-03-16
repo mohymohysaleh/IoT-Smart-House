@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "author": "SWAPD453 Assignment 1",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -201.3,
+      "left": -303,
+      "attrs": { "temperature": "9.3", "humidity": "44.5" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -179.2,
+      "left": -143.2,
+      "attrs": { "lux": "500" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -72.8,
+      "left": -199.38,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -200,
+      "left": 80,
+      "attrs": { "distance": "48" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -157.2,
+      "left": 435.8,
+      "attrs": { "color": "red", "label": "TEMP" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resRed",
+      "top": -159.25,
+      "left": 240,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow",
+      "top": -99.6,
+      "left": 378.2,
+      "attrs": { "color": "yellow", "label": "DARK" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resYellow",
+      "top": -101.65,
+      "left": 240,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -32.4,
+      "left": 330.2,
+      "attrs": { "color": "green", "label": "OK" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resGreen",
+      "top": -63.25,
+      "left": 240,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": -16.8,
+      "left": 261,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 266.8, "left": 144, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 297.8, "left": 355.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:3V3", "dht1:VCC", "red", [] ],
+    [ "esp:GND.1", "dht1:GND", "black", [] ],
+    [ "esp:D5", "dht1:SDA", "green", [] ],
+    [ "esp:3V3", "ldr1:VCC", "red", [] ],
+    [ "esp:GND.1", "ldr1:GND", "black", [] ],
+    [ "esp:D34", "ldr1:AO", "green", [] ],
+    [ "esp:3V3", "pir1:POS", "red", [] ],
+    [ "esp:GND.1", "pir1:NEG", "black", [] ],
+    [ "esp:D13", "pir1:OUT", "green", [] ],
+    [ "esp:VIN", "ultrasonic1:VCC", "red", [] ],
+    [ "esp:GND.1", "ultrasonic1:GND", "black", [] ],
+    [ "esp:D18", "ultrasonic1:TRIG", "blue", [] ],
+    [ "esp:D19", "ultrasonic1:ECHO", "purple", [] ],
+    [ "esp:D27", "resRed:1", "orange", [] ],
+    [ "resRed:2", "ledRed:A", "orange", [] ],
+    [ "esp:GND.2", "ledRed:C", "black", [] ],
+    [ "esp:D26", "resYellow:1", "yellow", [] ],
+    [ "resYellow:2", "ledYellow:A", "yellow", [] ],
+    [ "esp:GND.2", "ledYellow:C", "black", [] ],
+    [ "esp:D25", "resGreen:1", "green", [] ],
+    [ "resGreen:2", "ledGreen:A", "green", [] ],
+    [ "esp:GND.2", "ledGreen:C", "black", [] ],
+    [ "esp:D33", "buzzer1:1", "blue", [] ],
+    [ "esp:GND.2", "buzzer1:2", "black", [] ],
+    [ "esp:3V3", "servo1:V+", "red", [] ],
+    [ "esp:GND.2", "servo1:GND", "black", [] ],
+    [ "esp:D32", "servo1:PWM", "yellow", [] ],
+    [ "esp:3V3", "relay1:VCC", "red", [] ],
+    [ "esp:GND.2", "relay1:GND", "black", [] ],
+    [ "esp:D12", "relay1:IN", "blue", [] ]
+  ],
+  "dependencies": {}
+}

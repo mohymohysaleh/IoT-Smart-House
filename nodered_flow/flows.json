@@ -1,0 +1,1815 @@
+[
+    {
+        "id": "93c6e29d17ea8693",
+        "type": "tab",
+        "label": "Smart Monitor",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "db7af76cc44b5d10",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "═══ SENSOR INPUTS ═══",
+        "info": "",
+        "x": 150,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "6225be9a4ddbe537",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Temperature",
+        "topic": "team01/sensors/temperature",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "50eeceaa9625bf71",
+                "9cc8e7de3d3f81ed"
+            ]
+        ]
+    },
+    {
+        "id": "50eeceaa9625bf71",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Parse Temp",
+        "func": "flow.set('temperature', msg.payload.value);\nmsg.payload = msg.payload.value;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 310,
+        "y": 100,
+        "wires": [
+            [
+                "782df64d78a3bc21",
+                "0958345b80824cf7",
+                "70f35f9af8d23d92"
+            ]
+        ]
+    },
+    {
+        "id": "782df64d78a3bc21",
+        "type": "ui_gauge",
+        "z": "93c6e29d17ea8693",
+        "name": "Temperature",
+        "group": "cb7f2de6886e421c",
+        "order": 1,
+        "width": "3",
+        "height": "3",
+        "gtype": "gage",
+        "title": "Temperature",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "50",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3505"
+        ],
+        "seg1": "25",
+        "seg2": "35",
+        "diff": false,
+        "className": "",
+        "x": 530,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "0958345b80824cf7",
+        "type": "ui_chart",
+        "z": "93c6e29d17ea8693",
+        "name": "Temp & Humidity Chart",
+        "group": "c717ecd1357c6702",
+        "order": 1,
+        "width": "12",
+        "height": "4",
+        "label": "Temperature & Humidity",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Waiting for data...",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "5",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#ff0000",
+            "#0000ff",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 530,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "df8228df1c379a62",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Humidity",
+        "topic": "team01/sensors/humidity",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "inputs": 0,
+        "x": 120,
+        "y": 180,
+        "wires": [
+            [
+                "9ae309c1a8876fc6"
+            ]
+        ]
+    },
+    {
+        "id": "9ae309c1a8876fc6",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Parse Humid",
+        "func": "flow.set('humidity', msg.payload.value);\nmsg.payload = msg.payload.value;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 310,
+        "y": 180,
+        "wires": [
+            [
+                "1480f5da314a028f",
+                "0958345b80824cf7",
+                "70f35f9af8d23d92"
+            ]
+        ]
+    },
+    {
+        "id": "1480f5da314a028f",
+        "type": "ui_gauge",
+        "z": "93c6e29d17ea8693",
+        "name": "Humidity",
+        "group": "cb7f2de6886e421c",
+        "order": 2,
+        "width": "3",
+        "height": "3",
+        "gtype": "gage",
+        "title": "Humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "100",
+        "colors": [
+            "#ca3505",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "30",
+        "seg2": "60",
+        "className": "",
+        "x": 530,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "1e66358a97f02c55",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Light",
+        "topic": "team01/sensors/light",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 120,
+        "y": 260,
+        "wires": [
+            [
+                "2af4c30d7d294c35"
+            ]
+        ]
+    },
+    {
+        "id": "2af4c30d7d294c35",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Parse Light",
+        "func": "flow.set('light', msg.payload.value);\nmsg.payload = msg.payload.value;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 260,
+        "wires": [
+            [
+                "0cdc47b9c0763218",
+                "70f35f9af8d23d92"
+            ]
+        ]
+    },
+    {
+        "id": "0cdc47b9c0763218",
+        "type": "ui_gauge",
+        "z": "93c6e29d17ea8693",
+        "name": "Light Level",
+        "group": "cb7f2de6886e421c",
+        "order": 3,
+        "width": "3",
+        "height": "3",
+        "gtype": "gage",
+        "title": "Light Level",
+        "label": "raw",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "4095",
+        "colors": [
+            "#444444",
+            "#e6e600",
+            "#ffff00"
+        ],
+        "seg1": "500",
+        "seg2": "2000",
+        "diff": false,
+        "className": "",
+        "x": 530,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "3a7f4e23259e0241",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Motion",
+        "topic": "team01/sensors/motion",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "inputs": 0,
+        "x": 120,
+        "y": 340,
+        "wires": [
+            [
+                "f90cff6dbebdfa8e",
+                "95cfe46ca1c4ae46"
+            ]
+        ]
+    },
+    {
+        "id": "f90cff6dbebdfa8e",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Parse Motion",
+        "func": "flow.set('motion', msg.payload.detected ? 'Motion Detected!' : 'No Motion');\nmsg.payload = msg.payload.detected ? 'Motion Detected!' : 'No Motion';\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 270,
+        "y": 340,
+        "wires": [
+            [
+                "a566e0c133512d9a"
+            ]
+        ]
+    },
+    {
+        "id": "a566e0c133512d9a",
+        "type": "ui_text",
+        "z": "93c6e29d17ea8693",
+        "group": "cb7f2de6886e421c",
+        "order": 4,
+        "width": "3",
+        "height": "3",
+        "name": "Motion Status",
+        "label": "Motion",
+        "format": "{{msg.payload}}",
+        "x": 530,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "b94137d0981af7eb",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Distance",
+        "topic": "team01/sensors/distance",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "inputs": 0,
+        "x": 120,
+        "y": 420,
+        "wires": [
+            [
+                "fb428bc690cc316b",
+                "ba534444e86365b1"
+            ]
+        ]
+    },
+    {
+        "id": "fb428bc690cc316b",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Parse Distance",
+        "func": "flow.set('distance', msg.payload.value);\nmsg.payload = msg.payload.value;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 310,
+        "y": 420,
+        "wires": [
+            [
+                "02f09fb096c587d2",
+                "70f35f9af8d23d92"
+            ]
+        ]
+    },
+    {
+        "id": "02f09fb096c587d2",
+        "type": "ui_gauge",
+        "z": "93c6e29d17ea8693",
+        "name": "Distance",
+        "group": "cb7f2de6886e421c",
+        "order": 5,
+        "width": "3",
+        "height": "3",
+        "gtype": "gage",
+        "title": "Distance",
+        "label": "cm",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "200",
+        "colors": [
+            "#ca3505",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "20",
+        "seg2": "100",
+        "className": "",
+        "x": 530,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "b7572c0355ae2367",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "═══ LED CONTROLS ═══",
+        "info": "",
+        "x": 140,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "01739c938f161885",
+        "type": "ui_switch",
+        "z": "93c6e29d17ea8693",
+        "name": "Red LED",
+        "label": "Red LED",
+        "tooltip": "",
+        "group": "e4147fe2baa015a4",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#ff0000",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "#aaaaaa",
+        "animate": false,
+        "className": "",
+        "x": 130,
+        "y": 620,
+        "wires": [
+            [
+                "04d10f536b129d46"
+            ]
+        ]
+    },
+    {
+        "id": "04d10f536b129d46",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Red LED",
+        "func": "msg.topic = 'team01/actuators/led';\nmsg.payload = JSON.stringify({state: msg.payload ? 'on':'off', color:'red'});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 330,
+        "y": 620,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "6387403cc4bc93c1",
+        "type": "ui_switch",
+        "z": "93c6e29d17ea8693",
+        "name": "Yellow LED",
+        "label": "Yellow LED",
+        "tooltip": "",
+        "group": "e4147fe2baa015a4",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#ffcc00",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "#aaaaaa",
+        "animate": false,
+        "className": "",
+        "x": 130,
+        "y": 680,
+        "wires": [
+            [
+                "8ef4f15e4f3fea84"
+            ]
+        ]
+    },
+    {
+        "id": "8ef4f15e4f3fea84",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Yellow LED",
+        "func": "msg.topic = 'team01/actuators/led';\nmsg.payload = JSON.stringify({state: msg.payload ? 'on':'off', color:'yellow'});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 330,
+        "y": 680,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "89108b0bbaae30a3",
+        "type": "ui_switch",
+        "z": "93c6e29d17ea8693",
+        "name": "Green LED",
+        "label": "Green LED",
+        "tooltip": "",
+        "group": "e4147fe2baa015a4",
+        "order": 3,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#00cc00",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "#aaaaaa",
+        "animate": false,
+        "className": "",
+        "x": 130,
+        "y": 740,
+        "wires": [
+            [
+                "2dd55c45c6ccc597"
+            ]
+        ]
+    },
+    {
+        "id": "2dd55c45c6ccc597",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Green LED",
+        "func": "msg.topic = 'team01/actuators/led';\nmsg.payload = JSON.stringify({state: msg.payload ? 'on':'off', color:'green'});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 330,
+        "y": 740,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "689d3668281d0346",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "═══ ACTUATOR CONTROLS ═══",
+        "info": "",
+        "x": 150,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "e6eb88751f67aab5",
+        "type": "ui_switch",
+        "z": "93c6e29d17ea8693",
+        "name": "Buzzer",
+        "label": "Buzzer",
+        "tooltip": "",
+        "group": "4953aa4de26fe786",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#ff6600",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "#aaaaaa",
+        "animate": false,
+        "className": "",
+        "x": 130,
+        "y": 860,
+        "wires": [
+            [
+                "6582b84e6d1da8ba"
+            ]
+        ]
+    },
+    {
+        "id": "6582b84e6d1da8ba",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Buzzer",
+        "func": "msg.topic = 'team01/actuators/buzzer';\nmsg.payload = JSON.stringify({state: msg.payload ? 'on':'off', duration:2000});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 330,
+        "y": 860,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "56c3d366370cb87e",
+        "type": "ui_switch",
+        "z": "93c6e29d17ea8693",
+        "name": "Relay",
+        "label": "Relay",
+        "tooltip": "",
+        "group": "4953aa4de26fe786",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "",
+        "topicType": "str",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "#b71c1c",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "#aaaaaa",
+        "animate": false,
+        "className": "",
+        "x": 130,
+        "y": 920,
+        "wires": [
+            [
+                "89f366f2224206d6"
+            ]
+        ]
+    },
+    {
+        "id": "89f366f2224206d6",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Relay",
+        "func": "msg.topic = 'team01/actuators/relay';\nmsg.payload = JSON.stringify({state: msg.payload ? 'on':'off'});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 330,
+        "y": 920,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "1a66675259e28e5d",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "═══ SERVO CONTROL ═══",
+        "info": "",
+        "x": 140,
+        "y": 1000,
+        "wires": []
+    },
+    {
+        "id": "13447a5737a40974",
+        "type": "ui_slider",
+        "z": "93c6e29d17ea8693",
+        "name": "Servo Slider",
+        "label": "Servo Angle (0° - 180°)",
+        "tooltip": "",
+        "group": "70e76d616965c137",
+        "order": 1,
+        "width": "8",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "",
+        "topicType": "str",
+        "min": "0",
+        "max": "180",
+        "step": "1",
+        "className": "",
+        "x": 130,
+        "y": 1060,
+        "wires": [
+            [
+                "f21782be0d0986a8"
+            ]
+        ]
+    },
+    {
+        "id": "f21782be0d0986a8",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Servo",
+        "func": "msg.topic = 'team01/actuators/servo';\nmsg.payload = JSON.stringify({angle: parseInt(msg.payload)});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1060,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "e5012d98da14d8a2",
+        "type": "ui_button",
+        "z": "93c6e29d17ea8693",
+        "name": "0deg",
+        "group": "70e76d616965c137",
+        "order": 2,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "label": "Close 0°",
+        "tooltip": "",
+        "color": "#ffffff",
+        "bgcolor": "#c62828",
+        "className": "",
+        "icon": "",
+        "payload": "{\"angle\":0}",
+        "payloadType": "str",
+        "topic": "team01/actuators/servo",
+        "topicType": "str",
+        "x": 130,
+        "y": 1120,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "63def8d87fa56359",
+        "type": "ui_button",
+        "z": "93c6e29d17ea8693",
+        "name": "90deg",
+        "group": "70e76d616965c137",
+        "order": 3,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "label": "Half 90°",
+        "tooltip": "",
+        "color": "#ffffff",
+        "bgcolor": "#00897b",
+        "className": "",
+        "icon": "",
+        "payload": "{\"angle\":90}",
+        "payloadType": "str",
+        "topic": "team01/actuators/servo",
+        "topicType": "str",
+        "x": 130,
+        "y": 1170,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "f665556c92b9389d",
+        "type": "ui_button",
+        "z": "93c6e29d17ea8693",
+        "name": "180deg",
+        "group": "70e76d616965c137",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "passthru": false,
+        "label": "Open 180°",
+        "tooltip": "",
+        "color": "#ffffff",
+        "bgcolor": "#1565c0",
+        "className": "",
+        "icon": "",
+        "payload": "{\"angle\":180}",
+        "payloadType": "str",
+        "topic": "team01/actuators/servo",
+        "topicType": "str",
+        "x": 130,
+        "y": 1220,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "99f3ef64026379f1",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "═══ THRESHOLD SETTINGS ═══",
+        "info": "",
+        "x": 170,
+        "y": 1260,
+        "wires": []
+    },
+    {
+        "id": "9966f3aa61f8d2b5",
+        "type": "ui_slider",
+        "z": "93c6e29d17ea8693",
+        "name": "Temp Threshold",
+        "label": "Temperature Threshold (°C)",
+        "tooltip": "",
+        "group": "4f0f2a14f298299f",
+        "order": 1,
+        "width": "10",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "",
+        "topicType": "str",
+        "min": "0",
+        "max": "50",
+        "step": "1",
+        "className": "",
+        "x": 160,
+        "y": 1320,
+        "wires": [
+            [
+                "198f6d536069286e"
+            ]
+        ]
+    },
+    {
+        "id": "198f6d536069286e",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Temp Threshold",
+        "func": "msg.topic = 'team01/config/thresholds';\nmsg.payload = JSON.stringify({temp_max: msg.payload});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 420,
+        "y": 1320,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "52ad06898b7bf20f",
+        "type": "ui_text",
+        "z": "93c6e29d17ea8693",
+        "group": "b000e56ee7a51af9",
+        "order": 2,
+        "width": "2",
+        "height": "1",
+        "name": "Temp Thresh Val",
+        "label": "Temp limit",
+        "format": "{{msg.payload}}°C",
+        "x": 640,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "82aac044bea0a53e",
+        "type": "ui_slider",
+        "z": "93c6e29d17ea8693",
+        "name": "Light Threshold",
+        "label": "Light Threshold (raw)",
+        "tooltip": "",
+        "group": "4f0f2a14f298299f",
+        "order": 3,
+        "width": "10",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "",
+        "topicType": "str",
+        "min": "0",
+        "max": "4095",
+        "step": "50",
+        "className": "",
+        "x": 140,
+        "y": 1380,
+        "wires": [
+            [
+                "438682ae1901573a"
+            ]
+        ]
+    },
+    {
+        "id": "438682ae1901573a",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Light Threshold",
+        "func": "msg.topic = 'team01/config/thresholds';\nmsg.payload = JSON.stringify({light_min: msg.payload});\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 1380,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "1733215c6cf9aeb7",
+        "type": "ui_text",
+        "z": "93c6e29d17ea8693",
+        "group": "b000e56ee7a51af9",
+        "order": 4,
+        "width": "2",
+        "height": "1",
+        "name": "Light Thresh Val",
+        "label": "Light limit",
+        "format": "{{msg.payload}} raw",
+        "layout": "",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 640,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "215c13db160f7b58",
+        "type": "ui_slider",
+        "z": "93c6e29d17ea8693",
+        "name": "Distance Threshold",
+        "label": "Distance Threshold (cm)",
+        "tooltip": "",
+        "group": "4f0f2a14f298299f",
+        "order": 5,
+        "width": "10",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "",
+        "topicType": "str",
+        "min": "0",
+        "max": "200",
+        "step": "1",
+        "className": "",
+        "x": 150,
+        "y": 1440,
+        "wires": [
+            [
+                "66aacde9c614fc7f"
+            ]
+        ]
+    },
+    {
+        "id": "66aacde9c614fc7f",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Distance Threshold",
+        "func": "msg.topic = 'team01/config/thresholds';\nmsg.payload = JSON.stringify({dist_min: msg.payload});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 410,
+        "y": 1440,
+        "wires": [
+            [
+                "82f39a30a52ecb71"
+            ]
+        ]
+    },
+    {
+        "id": "e0855cb673eb0cad",
+        "type": "ui_text",
+        "z": "93c6e29d17ea8693",
+        "group": "b000e56ee7a51af9",
+        "order": 6,
+        "width": "2",
+        "height": "1",
+        "name": "Dist Thresh Val",
+        "label": "Dist limit",
+        "format": "{{msg.payload}}cm",
+        "x": 640,
+        "y": 1400,
+        "wires": []
+    },
+    {
+        "id": "dc09010a544964d0",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "═══ ALERTS ═══",
+        "info": "",
+        "x": 130,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "099e928be9bfd413",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Temp for Alert",
+        "topic": "team01/sensors/temperature",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 130,
+        "y": 1620,
+        "wires": [
+            [
+                "e5570d68b20f3e6b"
+            ]
+        ]
+    },
+    {
+        "id": "04003dfc0164f0e1",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Motion for Alert",
+        "topic": "team01/sensors/motion",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "inputs": 0,
+        "x": 140,
+        "y": 1680,
+        "wires": [
+            [
+                "e5570d68b20f3e6b"
+            ]
+        ]
+    },
+    {
+        "id": "e5570d68b20f3e6b",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Check Alerts",
+        "func": "var color = '#44bb44';\nvar message = 'All systems normal';\n\nif (msg.payload.detected === true) {\n    color = '#ff8800';\n    message = 'MOTION DETECTED!';\n}\nif (msg.payload.value !== undefined) {\n    var thresh = flow.get('temp_max') || 30;\n    if (msg.payload.value > thresh) {\n        color = '#ff0000';\n        message = 'HIGH TEMPERATURE: ' + msg.payload.value.toFixed(1) + '°C';\n    }\n}\nmsg.payload = {color: color, message: message};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 370,
+        "y": 1650,
+        "wires": [
+            [
+                "e312ffd2ae7624ba"
+            ]
+        ]
+    },
+    {
+        "id": "e312ffd2ae7624ba",
+        "type": "ui_template",
+        "z": "93c6e29d17ea8693",
+        "group": "7738ae96594d2367",
+        "name": "Alert Banner",
+        "order": 1,
+        "width": "12",
+        "height": "2",
+        "format": "<div style=\"background:{{msg.payload.color}};padding:12px;border-radius:8px;text-align:center;\">\n  <strong style=\"color:white;font-size:18px;\">{{msg.payload.message}}</strong>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "x": 600,
+        "y": 1650,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9f34eaafc0061a26",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "═══ SYSTEM STATUS ═══",
+        "info": "",
+        "x": 160,
+        "y": 1740,
+        "wires": []
+    },
+    {
+        "id": "39e324919273d227",
+        "type": "mqtt in",
+        "z": "93c6e29d17ea8693",
+        "name": "Heartbeat",
+        "topic": "team01/system/status",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "07ebcb35d5316fd6",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 130,
+        "y": 1800,
+        "wires": [
+            [
+                "e0cb8bbdbd00d112"
+            ]
+        ]
+    },
+    {
+        "id": "e0cb8bbdbd00d112",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Format Status",
+        "func": "var p = msg.payload;\nflow.set('last_heartbeat', Date.now());\nmsg.payload = 'Uptime: ' + p.uptime + 's | RSSI: ' + p.rssi + ' dBm | Heap: ' + p.free_heap + ' bytes';\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 1800,
+        "wires": [
+            [
+                "29f516b35b09ce22",
+                "9b571b712f60a514"
+            ]
+        ]
+    },
+    {
+        "id": "29f516b35b09ce22",
+        "type": "ui_text",
+        "z": "93c6e29d17ea8693",
+        "group": "18d4d9f31f465877",
+        "order": 1,
+        "width": "12",
+        "height": "1",
+        "name": "System Status",
+        "label": "ESP32 Status",
+        "format": "{{msg.payload}}",
+        "layout": "",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 580,
+        "y": 1800,
+        "wires": []
+    },
+    {
+        "id": "82f39a30a52ecb71",
+        "type": "mqtt out",
+        "z": "93c6e29d17ea8693",
+        "name": "Publish to ESP32",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "07ebcb35d5316fd6",
+        "x": 640,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "70f35f9af8d23d92",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Format CSV",
+        "func": "var timestamp = new Date().toISOString();\nvar payload = {\n    timestamp: timestamp,\n    temperature: flow.get('temperature') || 'N/A',\n    humidity: flow.get('humidity') || 'N/A',\n    light: flow.get('light') || 'N/A',\n    motion: flow.get('motion') || 'N/A',\n    distance: flow.get('distance') || 'N/A'\n};\n\n// Store data for historical chart\nvar chartData = flow.get('chart_data') || [];\nchartData.push(payload);\nflow.set('chart_data', chartData);\n\n// Format for CSV\nmsg.payload = `${payload.timestamp},${payload.temperature},${payload.humidity},${payload.light},${payload.motion},${payload.distance}`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 500,
+        "wires": [
+            [
+                "f978481cbc8451ec"
+            ]
+        ]
+    },
+    {
+        "id": "f978481cbc8451ec",
+        "type": "file",
+        "z": "93c6e29d17ea8693",
+        "name": "Log to CSV",
+        "filename": "./sensor_log.csv",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": false,
+        "encoding": "utf8",
+        "x": 610,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d7f0312692091b40",
+        "type": "ui_dropdown",
+        "z": "93c6e29d17ea8693",
+        "name": "Time Range",
+        "label": "Select Time Range",
+        "tooltip": "",
+        "place": "Select time range",
+        "group": "b000e56ee7a51af9",
+        "order": 9,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Last 1 Hour",
+                "value": "1",
+                "type": "str"
+            },
+            {
+                "label": "Last 6 Hours",
+                "value": "6",
+                "type": "str"
+            },
+            {
+                "label": "Last 24 Hours",
+                "value": "24",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "time_range",
+        "topicType": "str",
+        "className": "",
+        "x": 150,
+        "y": 1560,
+        "wires": [
+            [
+                "57453f0666b3c935"
+            ]
+        ]
+    },
+    {
+        "id": "57453f0666b3c935",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Filter Chart Data",
+        "func": "var timeRange = parseInt(msg.payload);\nvar now = new Date().getTime();\nvar cutoff = now - (timeRange * 60 * 60 * 1000); // Convert hours to milliseconds\n\n// Filter data based on time range\nmsg.payload = [];\nvar allData = flow.get('chart_data') || [];\n\nfor (var i = 0; i < allData.length; i++) {\n    var dataPointTime = new Date(allData[i].timestamp).getTime();\n    if (dataPointTime >= cutoff) {\n        msg.payload.push(allData[i]);\n    }\n}\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 360,
+        "y": 1560,
+        "wires": [
+            [
+                "8bab3838af848d2c"
+            ]
+        ]
+    },
+    {
+        "id": "8bab3838af848d2c",
+        "type": "ui_chart",
+        "z": "93c6e29d17ea8693",
+        "name": "Historical Trends",
+        "group": "c717ecd1357c6702",
+        "order": 3,
+        "width": 12,
+        "height": 5,
+        "label": "Historical Trends",
+        "chartType": "line",
+        "legend": true,
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#ff0000",
+            "#0000ff",
+            "#44bb44",
+            "#ffcc00",
+            "#ca3505"
+        ],
+        "outputs": 0,
+        "x": 570,
+        "y": 1560,
+        "wires": []
+    },
+    {
+        "id": "9b571b712f60a514",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Watchdog",
+        "func": "var lastHeartbeat = flow.get('last_heartbeat') || 0;\nvar now = Date.now();\nvar offline = (now - lastHeartbeat) > 30000;  // 30 seconds\n\nif (offline) {\n    msg.payload = {color: '#ff0000', message: 'ESP32 OFFLINE'}; \n} else {\n    msg.payload = {color: '#44bb44', message: 'ESP32 Online'}; \n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 1900,
+        "wires": [
+            [
+                "1f256d15d21468ae"
+            ]
+        ]
+    },
+    {
+        "id": "1f256d15d21468ae",
+        "type": "ui_template",
+        "z": "93c6e29d17ea8693",
+        "group": "18d4d9f31f465877",
+        "name": "Watchdog Status",
+        "order": 2,
+        "width": "12",
+        "height": "2",
+        "format": "<div style=\"background:{{msg.payload.color}};padding:12px;border-radius:8px;text-align:center;\">\n  <strong style=\"color:white;font-size:18px;\">{{msg.payload.message}}</strong>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 580,
+        "y": 1900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "89593af3b471120d",
+        "type": "ui_button",
+        "z": "93c6e29d17ea8693",
+        "name": "Export CSV",
+        "group": "b000e56ee7a51af9",
+        "order": 7,
+        "width": "4",
+        "height": "1",
+        "passthru": false,
+        "label": "Export Last 24h Data",
+        "tooltip": "",
+        "color": "#ffffff",
+        "bgcolor": "#4a5568",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 830,
+        "y": 480,
+        "wires": [
+            [
+                "1fa202544f2e2e9b"
+            ]
+        ]
+    },
+    {
+        "id": "56a179bb7b0e4751",
+        "type": "inject",
+        "z": "93c6e29d17ea8693",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 1900,
+        "wires": [
+            [
+                "9b571b712f60a514"
+            ]
+        ]
+    },
+    {
+        "id": "1fa202544f2e2e9b",
+        "type": "file in",
+        "z": "93c6e29d17ea8693",
+        "name": "",
+        "filename": "./sensor_log.csv",
+        "filenameType": "str",
+        "format": "utf8",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 1040,
+        "y": 480,
+        "wires": [
+            [
+                "48c230b5cd2c3e15"
+            ]
+        ]
+    },
+    {
+        "id": "48c230b5cd2c3e15",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "function 3",
+        "func": "// msg.payload is the full CSV text from the file node\nvar csvContent = msg.payload;\n\n// Encode as base64 data URL so browser can download it directly\nvar encoded = encodeURIComponent(csvContent);\nmsg.payload = {\n    dataUrl: \"data:text/csv;charset=utf-8,\" + encoded,\n    filename: \"sensor_log_\" + new Date().toISOString().slice(0, 10) + \".csv\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1200,
+        "y": 480,
+        "wires": [
+            [
+                "4080ea455a029d82"
+            ]
+        ]
+    },
+    {
+        "id": "4080ea455a029d82",
+        "type": "ui_template",
+        "z": "93c6e29d17ea8693",
+        "group": "e645ab0380c0163b",
+        "name": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<div ng-if=\"msg.payload.dataUrl\" style=\"margin-top:8px;\">\n    <a ng-href=\"{{msg.payload.dataUrl}}\" download=\"{{msg.payload.filename}}\" style=\"background:#4a5568;color:white;padding:12px 20px;\n            border-radius:6px;text-decoration:none;display:block;\n            text-align:center;font-weight:bold;\">\n        ⬇ Download CSV — {{msg.payload.filename}}\n    </a>\n</div>\n<div ng-if=\"!msg.payload.dataUrl\" style=\"color:#aaa;text-align:center;padding:12px;\">\n    Click \"Export Last 24h Data\" to generate download\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1380,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "82f682b0ab2f1e52",
+        "type": "inject",
+        "z": "93c6e29d17ea8693",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1060,
+        "y": 640,
+        "wires": [
+            [
+                "14f2d874c346e4a3"
+            ]
+        ]
+    },
+    {
+        "id": "14f2d874c346e4a3",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "function 7",
+        "func": "msg.payload = process.cwd();\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1220,
+        "y": 640,
+        "wires": [
+            [
+                "123d3f0e6945b5ee"
+            ]
+        ]
+    },
+    {
+        "id": "123d3f0e6945b5ee",
+        "type": "debug",
+        "z": "93c6e29d17ea8693",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1380,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "ca5ffe42f4e5db4e",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Build Email",
+        "func": "msg.to      = 'RECIPIENT_EMAIL@gmail.com'; // <-- change this\nmsg.from    = 'YOUR_GMAIL@gmail.com';      // <-- change this\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 1070,
+        "y": 260,
+        "wires": [
+            [
+                "319ede1289312cc1",
+                "e75c07b03f425529"
+            ]
+        ]
+    },
+    {
+        "id": "319ede1289312cc1",
+        "type": "e-mail",
+        "z": "93c6e29d17ea8693",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": false,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "mohym3295@gmail.com",
+        "dname": "Gmail",
+        "x": 1270,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "e75c07b03f425529",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Log Email Sent",
+        "func": "const log = flow.get('alertLog') || [];\nconst rows = log.map(e =>\n    `<tr>\n        <td style=\"padding:8px 12px;border-bottom:1px solid #2d3748;color:#a0aec0;white-space:nowrap\">${e.time}</td>\n        <td style=\"padding:8px 12px;border-bottom:1px solid #2d3748;font-weight:bold;color:${e.type.includes('MOTION') ? '#f6ad55' : e.type.includes('TEMP') ? '#fc8181' : e.type.includes('HUMIDITY') ? '#76e4f7' : e.type.includes('PROXIMITY') ? '#b794f4' : '#faf089'}\">${e.type}</td>\n        <td style=\"padding:8px 12px;border-bottom:1px solid #2d3748;color:#e2e8f0;text-align:center\">${e.value}</td>\n        <td style=\"padding:8px 12px;border-bottom:1px solid #2d3748;color:#718096;text-align:center\">${e.threshold}</td>\n    </tr>`\n).join('');\nmsg.payload = `\n<div style=\"font-family:monospace;background:#1a202c;border-radius:8px;overflow:hidden\">\n    <table style=\"width:100%;border-collapse:collapse;\">\n        <thead>\n            <tr style=\"background:#2d3748\">\n                <th style=\"padding:10px 12px;text-align:left;color:#90cdf4;font-size:12px\">TIME</th>\n                <th style=\"padding:10px 12px;text-align:left;color:#90cdf4;font-size:12px\">ALERT TYPE</th>\n                <th style=\"padding:10px 12px;text-align:center;color:#90cdf4;font-size:12px\">VALUE</th>\n                <th style=\"padding:10px 12px;text-align:center;color:#90cdf4;font-size:12px\">THRESHOLD</th>\n            </tr>\n        </thead>\n        <tbody>${rows || '<tr><td colspan=\"4\" style=\"padding:16px;text-align:center;color:#4a5568\">No alerts yet</td></tr>'}</tbody>\n    </table>\n</div>`;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1270,
+        "y": 340,
+        "wires": [
+            [
+                "013eb88bf69ee020"
+            ]
+        ]
+    },
+    {
+        "id": "013eb88bf69ee020",
+        "type": "ui_template",
+        "z": "93c6e29d17ea8693",
+        "group": "6e02319db49b29a5",
+        "name": "Email Log Table",
+        "order": 1,
+        "width": "12",
+        "height": "4",
+        "format": "<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": false,
+        "templateScope": "local",
+        "className": "",
+        "x": 1480,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9cc8e7de3d3f81ed",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Check Temp",
+        "func": "var temp = msg.payload.value;\nvar threshold = flow.get('temp_max') || 30;\n\nif (temp > threshold) {\n    var lastSent = flow.get('last_temp_email') || 0;\n    var now = Date.now();\n    if (now - lastSent < 60000) return null; // max 1 email per minute\n    flow.set('last_temp_email', now);\n\n    msg.topic = 'ALERT: High Temperature Detected';\n    msg.payload = 'Smart Monitor Alert\\n\\n'\n        + 'Type: HIGH TEMPERATURE\\n'\n        + 'Value: ' + temp.toFixed(1) + '°C\\n'\n        + 'Threshold: ' + threshold + '°C\\n'\n        + 'Time: ' + new Date().toLocaleString() + '\\n\\n'\n        + 'Action: Red LED and Relay have been activated automatically.\\n\\n'\n        + '-- Smart Environment Monitor';\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 730,
+        "y": 40,
+        "wires": [
+            [
+                "ca5ffe42f4e5db4e"
+            ]
+        ]
+    },
+    {
+        "id": "95cfe46ca1c4ae46",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Check Motion",
+        "func": "if (!msg.payload.detected) return null;\n\nvar lastSent = flow.get('last_motion_email') || 0;\nvar now = Date.now();\nif (now - lastSent < 30000) return null; // max 1 email per 30s\nflow.set('last_motion_email', now);\n\nmsg.topic = 'ALERT: Motion Detected';\nmsg.payload = 'Smart Monitor Alert\\n\\n'\n    + 'Type: MOTION DETECTED\\n'\n    + 'Time: ' + new Date().toLocaleString() + '\\n\\n'\n    + 'Action: Buzzer has been triggered automatically.\\n\\n'\n    + '-- Smart Environment Monitor';\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 260,
+        "wires": [
+            [
+                "ca5ffe42f4e5db4e"
+            ]
+        ]
+    },
+    {
+        "id": "ba534444e86365b1",
+        "type": "function",
+        "z": "93c6e29d17ea8693",
+        "name": "Check Distance",
+        "func": "var dist = msg.payload.value;\nvar threshold = flow.get('dist_min') || 20;\n\nif (dist > 0 && dist < threshold) {\n    var lastSent = flow.get('last_dist_email') || 0;\n    var now = Date.now();\n    if (now - lastSent < 30000) return null; // max 1 email per 30s\n    flow.set('last_dist_email', now);\n\n    msg.topic = 'ALERT: Object Too Close';\n    msg.payload = 'Smart Monitor Alert\\n\\n'\n        + 'Type: OBJECT TOO CLOSE\\n'\n        + 'Value: ' + dist.toFixed(1) + ' cm\\n'\n        + 'Threshold: ' + threshold + ' cm\\n'\n        + 'Time: ' + new Date().toLocaleString() + '\\n\\n'\n        + 'Action: Servo barrier has been activated automatically.\\n\\n'\n        + '-- Smart Environment Monitor';\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 740,
+        "y": 360,
+        "wires": [
+            [
+                "ca5ffe42f4e5db4e"
+            ]
+        ]
+    },
+    {
+        "id": "179579ed4f520332",
+        "type": "comment",
+        "z": "93c6e29d17ea8693",
+        "name": "── Email Notifications for Critical Alerts ──",
+        "info": "Sends email when temp, motion or distance threshold is breached",
+        "x": 1140,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "07ebcb35d5316fd6",
+        "type": "mqtt-broker",
+        "name": "yamaaa",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "cb7f2de6886e421c",
+        "type": "ui_group",
+        "name": "Sensor Readings",
+        "tab": "ee29ce4638bd13bc",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "c717ecd1357c6702",
+        "type": "ui_group",
+        "name": "Temperature & Humidity Chart",
+        "tab": "ee29ce4638bd13bc",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e4147fe2baa015a4",
+        "type": "ui_group",
+        "name": "LED Control",
+        "tab": "ee29ce4638bd13bc",
+        "order": 3,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "4953aa4de26fe786",
+        "type": "ui_group",
+        "name": "Relay",
+        "tab": "ee29ce4638bd13bc",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "70e76d616965c137",
+        "type": "ui_group",
+        "name": "Servo Motor",
+        "tab": "ee29ce4638bd13bc",
+        "order": 5,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "4f0f2a14f298299f",
+        "type": "ui_group",
+        "name": "Threshold Settings",
+        "tab": "ee29ce4638bd13bc",
+        "order": 6,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b000e56ee7a51af9",
+        "type": "ui_group",
+        "name": "time range",
+        "tab": "ee29ce4638bd13bc",
+        "order": 6,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7738ae96594d2367",
+        "type": "ui_group",
+        "name": "Alerts",
+        "tab": "5fa178390aa9b984",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "18d4d9f31f465877",
+        "type": "ui_group",
+        "name": "System Status",
+        "tab": "ee29ce4638bd13bc",
+        "order": 8,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e645ab0380c0163b",
+        "type": "ui_group",
+        "name": "CSV",
+        "tab": "ee29ce4638bd13bc",
+        "order": 13,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6e02319db49b29a5",
+        "type": "ui_group",
+        "name": "Email Alert Log",
+        "tab": "ee29ce4638bd13bc",
+        "order": 9,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ee29ce4638bd13bc",
+        "type": "ui_tab",
+        "name": "Smart Monitor",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "5fa178390aa9b984",
+        "type": "ui_tab",
+        "name": "Alerts",
+        "icon": "notifications",
+        "order": 4,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "bb652ad13ad1bcab",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-email": "5.2.1"
+        }
+    }
+]
